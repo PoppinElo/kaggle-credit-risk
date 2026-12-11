@@ -18,6 +18,35 @@ y análisis de experimentos de machine learning.
 
 ------------------------------------------------------------------------
 
+## Table of Contents
+
+1. [Objetivo y métrica](#1-objetivo-y-métrica)
+2. [Dataset](#2-dataset)
+3. [Arquitectura del proyecto](#3-arquitectura-del-proyecto)
+4. [Tecnologías y herramientas](#4-tecnologías-y-herramientas)
+5. [Configuración del entorno](#5-configuración-del-entorno)
+6. [Flujo de trabajo](#6-flujo-de-trabajo)
+   - [Ingesta y almacenamiento](#61-ingesta-y-almacenamiento)
+   - [Transformación de datos](#62-transformación-de-datos)
+   - [Construcción de datasets](#63-construcción-de-datasets)
+   - [Análisis exploratorio y Metabase](#64-análisis-exploratorio-y-metabase)
+7. [Ingeniería de características y evaluación de las features creadas](#7-ingeniería-de-características-y-evaluación-de-las-features-creadas)
+8. [Modelamiento](#8-modelamiento)
+9. [Validación cruzada](#9-validación-cruzada)
+10. [Feature importance y ablation](#10-feature-importance-y-ablation)
+11. [Modelos finales y resultados](#11-modelos-finales-y-resultados)
+    - [Logistic Regression V2 — Selected Features](#111-logistic-regression-v2--selected-features)
+    - [Logistic Regression V2 — Typed Selected Features](#112-logistic-regression-v2--typed-selected-features)
+    - [Combinación OR](#113-combinación-or)
+    - [Comparación de resultados](#114-comparación-de-resultados)
+12. [Generación de submissions](#12-generación-de-submissions)
+13. [Registro y trazabilidad de experimentos](#13-registro-y-trazabilidad-de-experimentos)
+14. [Consideraciones metodológicas](#14-consideraciones-metodológicas)
+15. [Próximas mejoras](#15-próximas-mejoras)
+16. [Autor](#autor)
+
+------------------------------------------------------------------------
+
 ## 1. Objetivo y métrica
 
 La variable objetivo es `good_credit_risk`:
