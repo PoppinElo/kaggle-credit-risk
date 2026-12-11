@@ -26,9 +26,9 @@ def download_data(output_dir):
 
         if not matches:
             raise FileNotFoundError(
-                f"No se encontró {filename} en la descarga de Kaggle."
+                f"Could not find {filename} in the Kaggle download."
             )
 
         shutil.copy2(matches[0], output_dir / filename)
 
-    print(f"Archivos descargados en: {output_dir}")
+    print(f"Files downloaded to: {output_dir}")

@@ -17,28 +17,28 @@ from src.elt.database import get_engine
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Entrena un modelo y genera una submission."
+        description="Train a model and generate a submission."
     )
 
     parser.add_argument(
         "--dataset",
         required=True,
         choices=sorted(DATASETS),
-        help="Dataset etiquetado para entrenar.",
+        help="Labeled dataset for training.",
     )
 
     parser.add_argument(
         "--model",
         required=True,
         choices=sorted(MODELS),
-        help="Modelo registrado en models/registry.py.",
+        help="Model registered in models/registry.py.",
     )
 
     parser.add_argument(
         "--test-dataset",
         default="test_v01",
         choices=sorted(DATASETS),
-        help="Dataset de test. Default: test_v01.",
+        help="Test dataset. Default: test_v01.",
     )
 
     return parser.parse_args()
@@ -62,12 +62,12 @@ def main():
 
     if train_config["target"] is None:
         raise ValueError(
-            f"El dataset {args.dataset} no tiene target para entrenar."
+            f"Dataset {args.dataset} has no target for training."
         )
 
     if test_config["target"] is not None:
         raise ValueError(
-            f"El dataset {args.test_dataset} debe ser un dataset de test."
+            f"Dataset {args.test_dataset} must be a test dataset."
         )
 
     features = model_config["features"]
@@ -85,12 +85,12 @@ def main():
 
     if missing_train:
         raise ValueError(
-            f"Faltan columnas en entrenamiento: {sorted(missing_train)}"
+            f"Missing columns in training data: {sorted(missing_train)}"
         )
 
     if missing_test:
         raise ValueError(
-            f"Faltan columnas en test: {sorted(missing_test)}"
+            f"Missing columns in test data: {sorted(missing_test)}"
         )
 
     X_train = train_df[features]
@@ -143,19 +143,19 @@ def main():
 )
     submission.to_csv(submission_path, index=False)
 
-    print("\n=== ENTRENAMIENTO FINAL ===")
-    print(f"Modelo: {args.model}")
+    print("\n=== FINAL TRAINING ===")
+    print(f"Model: {args.model}")
     print(f"Dataset: {args.dataset}")
-    print(f"Filas de entrenamiento: {len(train_df)}")
+    print(f"Training rows: {len(train_df)}")
     print(f"Features: {len(features)}")
     print(f"Threshold: {threshold}")
 
     print("\n=== SUBMISSION ===")
-    print(f"Dataset de test: {args.test_dataset}")
-    print(f"Filas de test: {len(test_df)}")
-    print(f"Predicciones positivas: {predictions.sum()}")
-    print(f"Modelo guardado en: {model_path}")
-    print(f"Submission guardada en: {submission_path}")
+    print(f"Test dataset: {args.test_dataset}")
+    print(f"Test rows: {len(test_df)}")
+    print(f"Positive predictions: {predictions.sum()}")
+    print(f"Model saved to: {model_path}")
+    print(f"Submission saved to: {submission_path}")
 
 
 if __name__ == "__main__":

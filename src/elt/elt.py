@@ -13,7 +13,7 @@ FILES = {
 
 
 def read_raw_files(data_dir):
-    """Lee y valida los archivos CSV originales."""
+    """Read and validate the raw CSV files."""
 
     data_dir = Path(data_dir)
     dataframes = {}
@@ -22,25 +22,25 @@ def read_raw_files(data_dir):
         file_path = data_dir / filename
 
         if not file_path.exists():
-            raise FileNotFoundError(f"No existe: {file_path}")
+            raise FileNotFoundError(f"File does not exist: {file_path}")
 
         df = pd.read_csv(file_path)
 
         if df.empty:
-            raise ValueError(f"El archivo está vacío: {filename}")
+            raise ValueError(f"File is empty: {filename}")
 
         dataframes[table_name] = df
 
         print(f"{filename}: {df.shape}")
 
     if "good_credit_risk" not in dataframes["train_raw"].columns:
-        raise ValueError("No se encontró la variable objetivo en train.csv")
+        raise ValueError("Target variable not found in train.csv")
 
     return dataframes
 
 
 def load_data(dataframes):
-    """Carga los DataFrames originales en PostgreSQL."""
+    """Load raw DataFrames into PostgreSQL."""
 
     engine = get_engine()
 
@@ -55,14 +55,14 @@ def load_data(dataframes):
                     chunksize=1000,
                 )
 
-                print(f"Tabla cargada: {table_name}")
+                print(f"Table loaded: {table_name}")
 
     finally:
         engine.dispose()
 
 
 def read_table(table_name):
-    """Lee una tabla de PostgreSQL y devuelve un DataFrame."""
+    """Read a PostgreSQL table and return a DataFrame."""
 
     engine = get_engine()
 
@@ -73,13 +73,13 @@ def read_table(table_name):
 
 
 def transform_dataset(df, transform_function):
-    """Aplica una función de transformación a un DataFrame."""
+    """Apply a transformation function to a DataFrame."""
 
     return transform_function(df.copy())
 
 
 def load_dataset(df, table_name, overwrite=False):
-    """Carga un dataset versionado en PostgreSQL."""
+    """Load a versioned dataset into PostgreSQL."""
 
     engine = get_engine()
 
@@ -95,7 +95,7 @@ def load_dataset(df, table_name, overwrite=False):
                 chunksize=1000,
             )
 
-        print(f"Dataset cargado: {table_name}")
+        print(f"Dataset loaded: {table_name}")
 
     finally:
         engine.dispose()

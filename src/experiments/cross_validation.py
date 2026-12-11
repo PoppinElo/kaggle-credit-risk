@@ -15,7 +15,7 @@ def _save_cv_plots(
     venn_pairs=None,
     venn_feature=None,
 ):
-    """Genera y guarda gráficos de validación para cada modelo."""
+    """Generate and save validation plots for each model."""
 
     if cv_result.experiment_dir is None:
         return
@@ -32,7 +32,7 @@ def _save_cv_plots(
         model_dir = plots_dir / model_name
         model_dir.mkdir(parents=True, exist_ok=True)
 
-        # 1. Métricas vs. threshold.
+        # 1. Metrics vs. threshold.
         threshold_chart = ds.plot_metrics_vs_threshold(
             df=oof,
             pred_col=pred_col,
@@ -47,7 +47,7 @@ def _save_cv_plots(
             model_dir / "metrics_vs_threshold",
         )
 
-        # 2. Distribuciones marginales: bins vs. quantiles.
+        # 2. Marginal distributions: bins vs. quantiles.
         bins_chart, _ = ds.bar_threshold_marginals(
             df=oof,
             score_col=pred_col,
@@ -77,11 +77,11 @@ def _save_cv_plots(
             model_dir / "threshold_marginals",
         )
 
-        # 3. Matriz de confusión.
+        # 3. Confusion matrix.
         if threshold is None:
             print(
-                f"{model_name}: se omite la matriz de confusión "
-                "porque no tiene threshold configurado."
+                f"{model_name}: skipping confusion matrix "
+                "because no threshold is configured."
             )
             continue
 
@@ -106,17 +106,17 @@ def _save_cv_plots(
         )
 
         print(
-            f"{model_name}: gráficos guardados "
+            f"{model_name}: plots saved "
             f"(threshold = {threshold:.2f})"
         )
 
-    # 4. Diagramas de Venn.
+    # 4. Venn diagrams.
     if not venn_pairs:
         return
 
     if venn_feature is None:
         raise ValueError(
-            "Debes indicar venn_feature cuando especificas venn_pairs."
+            "You must specify venn_feature when specifying venn_pairs."
         )
 
     available_models = set(cv_result.model_names)
@@ -125,7 +125,7 @@ def _save_cv_plots(
         for name in (model_a, model_b):
             if name not in available_models:
                 raise ValueError(
-                    f"El modelo {name!r} no está incluido en esta CV."
+                    f"Model {name!r} is not included in this CV."
                 )
 
         threshold_a = MODELS[model_a]["threshold"]
@@ -134,7 +134,7 @@ def _save_cv_plots(
         if threshold_a is None or threshold_b is None:
             raise ValueError(
                 f"Venn {model_a} vs. {model_b}: "
-                "ambos modelos deben tener threshold configurado."
+                "both models must have a configured threshold."
             )
 
         venn_chart = ds.venn_pair_chart(
@@ -177,7 +177,7 @@ def run_cross_validation(
     venn_pairs=None,
     venn_feature=None,
 ):
-    """Ejecuta CV y analiza los resultados de los modelos seleccionados."""
+    """Run CV and analyze results for the selected models."""
 
     if metrics is None:
         metrics = [

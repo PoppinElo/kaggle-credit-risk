@@ -6,7 +6,7 @@ from .v01 import transform_v01
 def transform_v02(df):
     df = transform_v01(df)
 
-    # Purpose: codificación ordinal
+    # Purpose: ordinal encoding
     purpose_custom_map = {
         "car (new)": 1,
         "business": 1,
@@ -21,7 +21,7 @@ def transform_v02(df):
     }
     df["purpose_ranked_v2"] = df["purpose"].map(purpose_custom_map)
 
-    # Property: codificación ordinal alternativa
+    # Property: alternative ordinal encoding
     property_rank_map = {
         "unknown / no property": 0,
         "car or other": 1,
@@ -34,7 +34,7 @@ def transform_v02(df):
         .fillna(-1)
     )
 
-    # Checking account: codificación ordinal
+    # Checking account: ordinal encoding
     checking_account_rank_map = {
         "no checking account": 0,
         "... >= 200 DM / salary assignments for at least 1 year": 1,
@@ -138,22 +138,22 @@ def transform_v02(df):
     df["credit_history_credits_profile"] = np.select(
         conditions,
         [
-            "Historial crítico, independientemente del número",
-            "Historial de pagos satisfactorio",
-            "Historial satisfactorio con varios créditos",
-            "Historial favorable",
-            "Historial favorable con varios créditos",
+            "Critical history regardless of count",
+            "Satisfactory payment history",
+            "Satisfactory history with multiple credits",
+            "Favorable history",
+            "Favorable history with multiple credits",
         ],
         default="unknown",
     )
     df["credit_history_credits_profile_ranked"] = (
         df["credit_history_credits_profile"]
         .map({
-            "Historial crítico, independientemente del número": 0,
-            "Historial de pagos satisfactorio": 1,
-            "Historial satisfactorio con varios créditos": 2,
-            "Historial favorable": 3,
-            "Historial favorable con varios créditos": 4,
+            "Critical history regardless of count": 0,
+            "Satisfactory payment history": 1,
+            "Satisfactory history with multiple credits": 2,
+            "Favorable history": 3,
+            "Favorable history with multiple credits": 4,
         })
         .fillna(-1)
         .astype(int)

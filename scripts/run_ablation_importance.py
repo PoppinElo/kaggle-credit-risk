@@ -18,7 +18,7 @@ from src.elt.database import get_engine
 from src.experiments.ablation_importance import run_ablation_importance
 
 
-# Valores predeterminados.
+# Default values.
 SEED = 123
 SPLIT_TYPE = "stratified_montecarlo"
 N_FOLDS = 30
@@ -30,61 +30,61 @@ N_ABLATION_ITERATIONS = 0
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Ejecuta feature ablation importance."
+        description="Run feature ablation importance."
     )
 
     parser.add_argument(
         "--model",
         required=True,
         choices=MODELS,
-        help="Nombre del modelo registrado en models/registry.py.",
+        help="Model name registered in models/registry.py.",
     )
     parser.add_argument(
         "--dataset",
         required=True,
         choices=DATASETS,
-        help="Nombre del dataset registrado en data/registry.py.",
+        help="Dataset name registered in data/registry.py.",
     )
     parser.add_argument(
         "--seed",
         type=int,
         default=SEED,
-        help=f"Seed para la validacion cruzada. Default: {SEED}.",
+        help=f"Seed for cross-validation. Default: {SEED}.",
     )
     parser.add_argument(
         "--split-type",
         type=str,
         default=SPLIT_TYPE,
         choices=["stratified_kfold", "stratified_montecarlo"],
-        help=f"Tipo de validación cruzada. Default: {SPLIT_TYPE}.",
+        help=f"Cross-validation type. Default: {SPLIT_TYPE}.",
     )
 
     parser.add_argument(
         "--n-folds",
         type=int,
         default=N_FOLDS,
-        help=f"Número de particiones. Default: {N_FOLDS}.",
+        help=f"Number of splits. Default: {N_FOLDS}.",
     )
 
     parser.add_argument(
         "--test-fraction",
         type=float,
         default=TEST_FRACTION,
-        help=f"Fracción de validación para Monte Carlo. Default: {TEST_FRACTION}.",
+        help=f"Validation fraction for Monte Carlo. Default: {TEST_FRACTION}.",
     )
     parser.add_argument(
         "--metric",
         type=str,
         default=METRIC,
-        help=f"Metrica de importancia. Default: {METRIC}.",
+        help=f"Importance metric. Default: {METRIC}.",
     )
     parser.add_argument(
         "--n-ablation-iterations",
         type=int,
         default=N_ABLATION_ITERATIONS,
         help=(
-            "Numero de iteraciones. "
-            "0 = continuar hasta que todas las importancias sean positivas. "
+            "Number of iterations. "
+            "0 = continue until all importances are positive. "
             f"Default: {N_ABLATION_ITERATIONS}."
         ),
     )
@@ -101,18 +101,18 @@ def main():
     features = list(model_config["features"])
 
     if len(features) < 2:
-        raise ValueError("Se necesitan al menos dos features.")
+        raise ValueError("At least two features are required.")
 
     if args.n_folds < 2:
-        raise ValueError("n_folds debe ser al menos 2.")
+        raise ValueError("n_folds must be at least 2.")
 
     if args.n_ablation_iterations < 0:
-        raise ValueError("n_ablation_iterations no puede ser negativo.")
+        raise ValueError("n_ablation_iterations cannot be negative.")
 
     if args.n_ablation_iterations > len(features) - 1:
         raise ValueError(
-            "n_ablation_iterations no puede superar "
-            "el numero de features menos uno."
+            "n_ablation_iterations cannot exceed "
+            "the number of features minus one."
         )
 
     stratified_types = {
@@ -159,21 +159,21 @@ def main():
             seed=args.seed,
         )
 
-        print("\nMetricas del modelo base:")
+        print("\nBaseline model metrics:")
         for name, value in baseline_metrics.items():
             print(f"{name}: {value:.4f}")
 
-        print("\nImportancia de features:")
+        print("\nFeature importance:")
         print(importance)
 
-        # Mantener el mismo orden entre features e importancias.
+        # Keep consistent ordering between features and importances.
         importance = importance.set_index("feature")
         importance_values = [
             float(importance.loc[feature, "importance_mean"])
             for feature in features
         ]
 
-        # Determinar si corresponde detenerse.
+        # Determine whether to stop.
         all_positive = all(value > 0 for value in importance_values)
 
         should_stop = (
@@ -185,7 +185,7 @@ def main():
             )
         )
 
-        # Preparar resultados de la iteracion.
+        # Prepare iteration results.
         result = {
             "iteration": iteration,
             "n_features": len(features),
@@ -199,18 +199,18 @@ def main():
             results.append(result)
             break
 
-        # Descartar la feature con menor importancia.
+        # Drop the feature with the lowest importance.
         worst_feature = features[importance_values.index(min(importance_values))]
 
         result["dropped_feature"] = worst_feature
         results.append(result)
 
-        print(f"\nFeature descartada: {worst_feature}")
+        print(f"\nDropped feature: {worst_feature}")
 
         features.remove(worst_feature)
         iteration += 1
 
-    # Guardar historial completo.
+    # Save full history.
     output_dir = PROJECT_ROOT / "results" / "ablation_importance"
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -218,7 +218,7 @@ def main():
 
     pd.DataFrame(results).to_csv(output_path, index=False)
 
-    print(f"\nResultados guardados en: {output_path}")
+    print(f"\nResults saved to: {output_path}")
 
 
 if __name__ == "__main__":

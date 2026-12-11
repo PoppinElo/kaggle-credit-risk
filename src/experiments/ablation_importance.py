@@ -13,7 +13,7 @@ def run_ablation_importance(
     baseline_metrics=None,
     seed=123,
 ):
-    """Calcula importancia drop-column y metricas del modelo base."""
+    """Compute drop-column importance and baseline model metrics."""
 
     return ds.run_feature_importance(
         df=df,

@@ -3,11 +3,11 @@ import pandas as pd
 
 
 def transform_v01(df):
-    """Aplica las transformaciones de features para la versión v01."""
+    """Apply feature transformations for version v01."""
 
     df = df.copy()
 
-    # Variables numéricas derivadas
+    # Derived numerical variables
     df["duration_in_year"] = np.floor(
         df["duration_in_month"] / 12
     )
@@ -26,7 +26,7 @@ def transform_v01(df):
         right=False,
     ).astype("Int64")
 
-    # Historial de créditos
+    # Credit history
     df["number_of_existing_credits_at_this_bank_eq1"] = (
         df["number_of_existing_credits_at_this_bank"] == 1
     ).astype(int)
@@ -43,7 +43,7 @@ def transform_v01(df):
         credit_history_map
     )
 
-    # Propósito del crédito
+    # Credit purpose
     purpose_custom_map = {
         "car (new)": 1,
         "business": 1,
@@ -59,7 +59,7 @@ def transform_v01(df):
 
     df["purpose_ranked"] = df["purpose"].map(purpose_custom_map)
 
-    # Ahorros
+    # Savings
     savings_account_or_bounds_custom_map = {
         "unknown/ no savings account": 0,
         "... >= 1000 DM": 0,
@@ -72,7 +72,7 @@ def transform_v01(df):
         "savings_account_or_bounds"
     ].map(savings_account_or_bounds_custom_map)
 
-    # Antigüedad laboral
+    # Employment tenure
     present_employment_since_custom_map = {
         "unemployed": 2,
         "... < 1 year": 2,
@@ -85,7 +85,7 @@ def transform_v01(df):
         "present_employment_since"
     ].map(present_employment_since_custom_map)
 
-    # Estado civil y sexo
+    # Personal status and sex
     personal_status_and_sex_custom_map = {
         "male : single": 0,
         "male : married/widowed": 0,
@@ -97,7 +97,7 @@ def transform_v01(df):
         "personal_status_and_sex"
     ].map(personal_status_and_sex_custom_map)
 
-    # Deudores y garantes
+    # Debtors and guarantors
     other_debtors_or_guarantors_custom_map = {
         "co-applicant": 1,
         "guarantor": 0,
@@ -108,7 +108,7 @@ def transform_v01(df):
         "other_debtors_or_guarantors"
     ].map(other_debtors_or_guarantors_custom_map)
 
-    # Propiedad
+    # Property
     property_custom_map = {
         "real estate": 0,
         "building society savings agreement / life insurance": 1,
@@ -118,7 +118,7 @@ def transform_v01(df):
 
     df["property_ranked"] = df["property"].map(property_custom_map)
 
-    # Otros planes de cuotas
+    # Other installment plans
     other_installment_plans_custom_map = {
         "none": 0,
         "stores": 1,
@@ -129,12 +129,12 @@ def transform_v01(df):
         "other_installment_plans"
     ].map(other_installment_plans_custom_map)
 
-    # Vivienda
+    # Housing
     df["housing_is_own"] = (
         df["housing"] == "own"
     ).astype(int)
 
-    # Ocupación
+    # Job
     job_custom_map = {
         "unemployed / unskilled - non-resident": 0,
         "unskilled - resident": 1,
@@ -148,7 +148,7 @@ def transform_v01(df):
         df["job"] == "management / self-employed /highly qualified employee / officer"
     ).astype(int)
 
-    # Variables binarias
+    # Binary variables
     df["telephone_is_yes"] = (
         df["telephone"] == "yes"
     ).astype(int)

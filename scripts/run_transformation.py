@@ -6,17 +6,17 @@ from src.features.registry import TRANSFORMATIONS
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("source_version", help="Versión de origen: raw, v01, v02...")
-    parser.add_argument("target_version", help="Versión destino: v01, v02...")
+    parser.add_argument("source_version", help="Source version: raw, v01, v02...")
+    parser.add_argument("target_version", help="Target version: v01, v02...")
     parser.add_argument(
         "--overwrite",
         action="store_true",
-        help="Sobrescribe las tablas destino si ya existen.",
+        help="Overwrite target tables if they already exist.",
     )
     args = parser.parse_args()
 
     if args.target_version not in TRANSFORMATIONS:
-        raise ValueError(f"Transformación no registrada: {args.target_version}")
+        raise ValueError(f"Transformation not registered: {args.target_version}")
 
     transform_function = TRANSFORMATIONS[args.target_version]
 

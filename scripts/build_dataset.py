@@ -10,24 +10,24 @@ from src.features.registry import TRANSFORMATIONS
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Construye datasets transformados desde PostgreSQL."
+        description="Build transformed datasets from PostgreSQL."
     )
     parser.add_argument(
         "--source",
         required=True,
-        help="Versión de entrada. Ejemplo: data_raw o data_v01.",
+        help="Input version. Example: data_raw or data_v01.",
     )
     parser.add_argument(
         "--version",
         required=True,
         choices=TRANSFORMATIONS,
-        help="Versión de las transformaciones.",
+        help="Transformations version.",
     )
 
     parser.add_argument(
         "--overwrite",
         action="store_true",
-        help="Sobrescribe las tablas de destino si ya existen.",
+        help="Overwrite destination tables if they already exist.",
     )
 
     args = parser.parse_args()

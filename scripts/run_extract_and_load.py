@@ -19,7 +19,7 @@ def main():
     print("\n3. LOAD")
     load_data(dataframes)
 
-    print("\nETL finalizado correctamente.")
+    print("\nETL finished successfully.")
 
 
 if __name__ == "__main__":
