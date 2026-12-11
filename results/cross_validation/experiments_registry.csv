@@ -1,0 +1,5 @@
+experiment_id,experiment_label,started_at,finished_at,task_type,n_folds,split_type,models,status
+exp_20261209_072254_5526,,2026-12-09T07:22:54.810877+00:00,2026-12-09T07:22:55.943119+00:00,binary,30,stratified_montecarlo,"logistic_regression__selected_ftrs__v01,logistic_regression__selected_plus_ftrs__v01",completed
+exp_20261209_195746_9ed6,,2026-12-09T19:57:46.457350+00:00,2026-12-09T19:57:48.586236+00:00,binary,30,stratified_montecarlo,"logistic_regression__ablt_selected_ftrs__v02,logistic_regression__ablt_rescued_ftrs__v02,logistic_regression__ablt_selected_typed_ftrs__v02,logistic_regression__ablt_rescued_typed_ftrs__v02",completed
+exp_20261209_202209_0025,,2026-12-09T20:22:09.036479+00:00,2026-12-09T20:22:10.104047+00:00,binary,30,stratified_montecarlo,"logistic_regression__ablt_selected_ftrs__v02,logistic_regression__ablt_selected_typed_ftrs__v02",completed
+exp_20261211_033103_ad5f,,2026-12-11T03:31:03.166431+00:00,2026-12-11T03:31:04.639304+00:00,binary,30,stratified_montecarlo,"logistic_regression__ablt_selected_ftrs__v02,logistic_regression__ablt_selected_typed_ftrs__v02",completed

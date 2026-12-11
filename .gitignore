@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+.kaggle/
+*.pem
+
+# Datos originales y procesados
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Modelos entrenados en cada fold
+results/cross_validation/*/models/
+
+# Resultados tabulares pesados
+*.parquet
+
+# Versiones HTML de gráficos (conservamos PNG)
+*.html
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Bases de datos locales
+*.db
+*.sqlite
+*.sqlite3

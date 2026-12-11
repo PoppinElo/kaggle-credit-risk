@@ -1,0 +1,59 @@
+{
+  "experiment_id": "exp_20261209_202209_0025",
+  "experiment_label": "",
+  "target": "good_credit_risk",
+  "id_col": "id",
+  "model_names": [
+    "logistic_regression__ablt_selected_ftrs__v02",
+    "logistic_regression__ablt_selected_typed_ftrs__v02"
+  ],
+  "model_features": {
+    "logistic_regression__ablt_selected_ftrs__v02": [
+      "credit_history_ranked",
+      "number_of_existing_credits_at_this_bank_eq1",
+      "checking_account_ranked",
+      "savings_account_or_bounds_ranked",
+      "duration_in_year",
+      "maintenance_family_profile_ranked",
+      "present_employment_since_ranked",
+      "installment_rate_in_percentage_of_disposable_income",
+      "foreign_worker_is_yes",
+      "residence_housing_profile_ranked",
+      "other_debtors_or_guarantors_ranked"
+    ],
+    "logistic_regression__ablt_selected_typed_ftrs__v02": [
+      "duration_in_year",
+      "credit_amount_ranked",
+      "installment_rate_in_percentage_of_disposable_income",
+      "checking_account_ranked",
+      "savings_account_or_bounds_ranked",
+      "personal_status_and_sex_ranked",
+      "present_employment_since_ranked",
+      "foreign_worker_is_yes",
+      "residence_housing_profile_ranked",
+      "credit_history_credits_profile_ranked",
+      "other_debtors_or_guarantors_ranked"
+    ]
+  },
+  "extra_features": [],
+  "task_type": "binary",
+  "classes": null,
+  "cv": {
+    "n_folds": 30,
+    "split_type": "stratified_montecarlo",
+    "strata": "good_credit_risk",
+    "groups": null,
+    "test_fraction": 0.3,
+    "seed": 123
+  },
+  "metrics": [
+    "f0.5",
+    "pr_auc",
+    "roc_auc",
+    "precision",
+    "recall"
+  ],
+  "n_folds": 30,
+  "started_at": "2026-12-09T20:22:09.036479+00:00",
+  "finished_at": "2026-12-09T20:22:10.104047+00:00"
+}

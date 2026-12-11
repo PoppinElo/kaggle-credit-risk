@@ -1,0 +1,71 @@
+{
+  "experiment_id": "exp_20261209_072254_5526",
+  "experiment_label": "",
+  "target": "good_credit_risk",
+  "id_col": "id",
+  "model_names": [
+    "logistic_regression__selected_ftrs__v01",
+    "logistic_regression__selected_plus_ftrs__v01"
+  ],
+  "model_features": {
+    "logistic_regression__selected_ftrs__v01": [
+      "installment_rate_in_percentage_of_disposable_income",
+      "number_of_people_being_liable_to_provide_maintenance_for",
+      "duration_in_year",
+      "credit_amount_ranked",
+      "credit_history_ranked",
+      "savings_account_or_bounds_ranked",
+      "present_employment_since_ranked",
+      "personal_status_and_sex_ranked",
+      "other_debtors_or_guarantors_ranked",
+      "other_installment_plans_ranked",
+      "number_of_existing_credits_at_this_bank_eq1",
+      "housing_is_own",
+      "job_is_management",
+      "telephone_is_yes",
+      "foreign_worker_is_yes"
+    ],
+    "logistic_regression__selected_plus_ftrs__v01": [
+      "installment_rate_in_percentage_of_disposable_income",
+      "number_of_people_being_liable_to_provide_maintenance_for",
+      "duration_in_year",
+      "credit_amount_ranked",
+      "credit_history_ranked",
+      "savings_account_or_bounds_ranked",
+      "present_employment_since_ranked",
+      "personal_status_and_sex_ranked",
+      "other_debtors_or_guarantors_ranked",
+      "other_installment_plans_ranked",
+      "number_of_existing_credits_at_this_bank_eq1",
+      "housing_is_own",
+      "job_is_management",
+      "telephone_is_yes",
+      "foreign_worker_is_yes",
+      "present_residence_since",
+      "age_in_years_ranked",
+      "purpose_ranked",
+      "property_ranked"
+    ]
+  },
+  "extra_features": [],
+  "task_type": "binary",
+  "classes": null,
+  "cv": {
+    "n_folds": 30,
+    "split_type": "stratified_montecarlo",
+    "strata": "good_credit_risk",
+    "groups": null,
+    "test_fraction": 0.3,
+    "seed": 123
+  },
+  "metrics": [
+    "f0.5",
+    "pr_auc",
+    "roc_auc",
+    "precision",
+    "recall"
+  ],
+  "n_folds": 30,
+  "started_at": "2026-12-09T07:22:54.810877+00:00",
+  "finished_at": "2026-12-09T07:22:55.943119+00:00"
+}
